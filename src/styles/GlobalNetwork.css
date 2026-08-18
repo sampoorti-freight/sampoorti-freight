@@ -1,0 +1,106 @@
+.network-section {
+  padding: var(--space-2xl) 0;
+  background-color: var(--color-background);
+  overflow: hidden;
+}
+
+.network-header {
+  text-align: center;
+  margin-bottom: var(--space-xl);
+}
+
+.map-container {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 2/1;
+  max-height: 600px;
+  background: radial-gradient(circle at center, rgba(7, 26, 43, 0.8) 0%, rgba(0, 0, 0, 1) 100%);
+  border-radius: var(--radius-xl);
+  border: 1px solid var(--color-border);
+  overflow: hidden;
+}
+
+.world-map {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background-image: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="500" opacity="0.1"><circle cx="500" cy="250" r="200" fill="white"/></svg>'); /* Simplified placeholder */
+  background-size: cover;
+  background-position: center;
+  opacity: 0.2;
+}
+
+.route-lines {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 2;
+  pointer-events: none;
+}
+
+.route-path {
+  fill: none;
+  stroke: var(--color-accent);
+  stroke-width: 2;
+  stroke-dasharray: 10 10;
+  opacity: 0.4;
+  animation: dashAnimation 20s linear infinite;
+}
+
+@keyframes dashAnimation {
+  to {
+    stroke-dashoffset: -1000;
+  }
+}
+
+.location-point {
+  position: absolute;
+  z-index: 3;
+  transform: translate(-50%, -50%);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.point-pulse {
+  width: 12px;
+  height: 12px;
+  background-color: var(--color-accent);
+  border-radius: 50%;
+  position: relative;
+  box-shadow: 0 0 10px var(--color-accent);
+}
+
+.point-pulse::after {
+  content: '';
+  position: absolute;
+  top: -6px;
+  left: -6px;
+  right: -6px;
+  bottom: -6px;
+  border-radius: 50%;
+  border: 2px solid var(--color-accent);
+  animation: pulse 2s infinite;
+}
+
+@keyframes pulse {
+  0% { transform: scale(0.5); opacity: 1; }
+  100% { transform: scale(2); opacity: 0; }
+}
+
+.location-label {
+  margin-top: 8px;
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  color: var(--color-text);
+  background: rgba(17, 24, 39, 0.8);
+  padding: 2px 6px;
+  border-radius: 4px;
+  backdrop-filter: blur(4px);
+  white-space: nowrap;
+}
