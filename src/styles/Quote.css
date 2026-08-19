@@ -89,26 +89,31 @@
 label {
   font-size: 0.875rem;
   font-weight: 600;
-  color: var(--color-text);
+  color: #f5f7fa;
   letter-spacing: 0.02em;
+  margin-bottom: 4px;
 }
 
 input, select, textarea {
-  background-color: rgba(0, 0, 0, 0.3);
+  background-color: #ffffff;
   border: 1px solid var(--color-border);
   border-radius: var(--radius-sm);
   padding: 0.875rem 1rem;
-  color: var(--color-text);
+  color: #1a1a1a;
   font-family: var(--font-sans);
   font-size: 1rem;
   transition: all var(--transition-fast);
 }
 
+input::placeholder, textarea::placeholder {
+  color: #7a7a7a;
+}
+
 input:focus, select:focus, textarea:focus {
   outline: none;
   border-color: var(--color-accent);
-  background-color: rgba(0, 0, 0, 0.5);
-  box-shadow: 0 0 0 2px rgba(255, 107, 26, 0.2);
+  background-color: #ffffff;
+  box-shadow: 0 0 0 3px rgba(255, 107, 26, 0.2);
 }
 
 input.error, select.error, textarea.error {
@@ -121,18 +126,24 @@ input.error, select.error, textarea.error {
   margin-top: 2px;
 }
 
+.helper-text {
+  font-size: 0.75rem;
+  color: #94a3b8;
+  margin-top: 2px;
+}
+
 /* Custom styling for select to match the dark theme better */
 select {
   appearance: none;
-  background-image: url("data:image/svg+xml;charset=US-ASCII,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%22292.4%22%20height%3D%22292.4%22%3E%3Cpath%20fill%3D%22%2394A3B8%22%20d%3D%22M287%2069.4a17.6%2017.6%200%200%200-13-5.4H18.4c-5%200-9.3%201.8-12.9%205.4A17.6%2017.6%200%200%200%200%2082.2c0%205%201.8%209.3%205.4%2012.9l128%20127.9c3.6%203.6%207.8%205.4%2012.8%205.4s9.2-1.8%2012.8-5.4L287%2095c3.5-3.5%205.4-7.8%205.4-12.8%200-5-1.9-9.2-5.5-12.8z%22%2F%3E%3C%2Fsvg%3E");
+  background-image: url("data:image/svg+xml;charset=US-ASCII,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%22292.4%22%20height%3D%22292.4%22%3E%3Cpath%20fill%3D%22%234B5563%22%20d%3D%22M287%2069.4a17.6%2017.6%200%200%200-13-5.4H18.4c-5%200-9.3%201.8-12.9%205.4A17.6%2017.6%200%200%200%200%2082.2c0%205%201.8%209.3%205.4%2012.9l128%20127.9c3.6%203.6%207.8%205.4%2012.8%205.4s9.2-1.8%2012.8-5.4L287%2095c3.5-3.5%205.4-7.8%205.4-12.8%200-5-1.9-9.2-5.5-12.8z%22%2F%3E%3C%2Fsvg%3E");
   background-repeat: no-repeat;
   background-position: right 1rem top 50%;
   background-size: 0.65rem auto;
 }
 
 select option {
-  background-color: var(--color-surface);
-  color: var(--color-text);
+  background-color: #ffffff;
+  color: #1a1a1a;
 }
 
 .form-actions {
@@ -155,25 +166,67 @@ select option {
   }
 }
 
-.quote-success {
-  background-color: var(--color-surface);
-  border: 1px solid var(--color-border);
-  border-radius: var(--radius-lg);
-  padding: var(--space-2xl) var(--space-xl);
-  text-align: center;
-  box-shadow: 0 20px 40px rgba(0, 0, 0, 0.2);
+.submit-btn:disabled {
+  opacity: 0.7;
+  cursor: not-allowed;
 }
 
-.quote-success h2 {
-  font-size: 2.5rem;
-  color: var(--color-accent);
-  margin-bottom: var(--space-md);
+/* Toast Notification */
+.quote-toast {
+  position: fixed;
+  top: 24px;
+  right: 24px;
+  background-color: #071c2d;
+  color: #ffffff;
+  padding: 16px 20px;
+  border-radius: var(--radius-md);
+  border-left: 4px solid #10b981; /* Success green accent */
+  box-shadow: 0 10px 25px rgba(0, 0, 0, 0.2);
+  display: flex;
+  align-items: flex-start;
+  gap: 16px;
+  z-index: 9999;
+  transform: translateX(120%);
+  opacity: 0;
+  visibility: hidden;
+  transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+  max-width: 350px;
 }
 
-.quote-success p {
-  font-size: 1.125rem;
-  color: var(--color-text-muted);
-  margin-bottom: var(--space-xl);
-  max-width: 600px;
-  margin-inline: auto;
+.quote-toast.show {
+  transform: translateX(0);
+  opacity: 1;
+  visibility: visible;
+}
+
+.toast-icon {
+  color: #10b981;
+  flex-shrink: 0;
+  margin-top: 2px;
+}
+
+.toast-content h4 {
+  font-size: 1rem;
+  font-weight: 600;
+  margin-bottom: 4px;
+  color: #ffffff;
+}
+
+.toast-content p {
+  font-size: 0.875rem;
+  color: #94a3b8;
+  line-height: 1.4;
+}
+
+.toast-close {
+  color: #94a3b8;
+  padding: 4px;
+  margin: -4px -4px 0 0;
+  border-radius: var(--radius-sm);
+  transition: all var(--transition-fast);
+}
+
+.toast-close:hover {
+  color: #ffffff;
+  background-color: rgba(255, 255, 255, 0.1);
 }

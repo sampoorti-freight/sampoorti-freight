@@ -12,7 +12,7 @@ const AboutHistory = () => {
           </div>
           
           <p>
-            Founded with a vision to redefine international supply chain logistics, LOGISTIX has grown from a regional transporter to a global powerhouse. For over two decades, we have continually invested in cutting-edge technology and infrastructure to ensure your goods are handled with the utmost precision.
+            Founded with a vision to redefine international supply chain logistics, SAMPOORTI has grown from a regional transporter to a global powerhouse. For over two decades, we have continually invested in cutting-edge technology and infrastructure to ensure your goods are handled with the utmost precision.
           </p>
           <p>
             Our commitment to excellence drives everything we do. Whether managing complex freight forwarding or optimizing warehouse distribution, our dedicated team of professionals guarantees reliable, transparent, and seamless logistics solutions tailored to your unique business needs.

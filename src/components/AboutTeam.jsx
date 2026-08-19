@@ -6,7 +6,7 @@ const teamData = [
     id: 1,
     name: 'Alexander Morgan',
     title: 'CO-FOUNDER, PRESIDENT',
-    desc: 'With over 25 years of experience in international supply chain management, Alexander leads LOGISTIX’s global strategy and expansion initiatives.',
+    desc: 'With over 25 years of experience in international supply chain management, Alexander leads SAMPOORTI’s global strategy and expansion initiatives.',
     image: 'https://images.unsplash.com/photo-1560250097-0b93528c311a?q=80&w=1000&auto=format&fit=crop',
   },
   {
@@ -20,7 +20,7 @@ const teamData = [
     id: 3,
     name: 'Michael Anderson',
     title: 'MARKETING DIRECTOR',
-    desc: 'Michael drives our brand strategy, client relations, and digital innovation, keeping LOGISTIX at the forefront of the logistics industry.',
+    desc: 'Michael drives our brand strategy, client relations, and digital innovation, keeping SAMPOORTI at the forefront of the logistics industry.',
     image: 'https://images.unsplash.com/photo-1519085360753-af0119f7cbe7?q=80&w=1000&auto=format&fit=crop',
   }
 ];

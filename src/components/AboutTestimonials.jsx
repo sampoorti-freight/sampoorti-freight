@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import React, { useState, useEffect } from 'react';
 import { ChevronLeft, ChevronRight } from 'lucide-react';
 
 const testimonials = [
@@ -6,7 +6,7 @@ const testimonials = [
     id: 1,
     name: 'Emily Thompson',
     company: 'Global Retail Solutions',
-    text: '"LOGISTIX transformed our supply chain. Their ground shipping network is unparalleled, ensuring our products reach retail shelves faster than ever. A truly professional logistics partner."',
+    text: '"SAMPOORTI transformed our supply chain. Their ground shipping network is unparalleled, ensuring our products reach retail shelves faster than ever. A truly professional logistics partner."',
     image: 'https://images.unsplash.com/photo-1580489944761-15a19d654956?q=80&w=300&auto=format&fit=crop',
   },
   {
@@ -27,6 +27,17 @@ const testimonials = [
 
 const AboutTestimonials = () => {
   const [currentIndex, setCurrentIndex] = useState(0);
+  const [isPaused, setIsPaused] = useState(false);
+
+  useEffect(() => {
+    if (isPaused) return;
+
+    const interval = setInterval(() => {
+      setCurrentIndex((prev) => (prev === testimonials.length - 1 ? 0 : prev + 1));
+    }, 4000);
+
+    return () => clearInterval(interval);
+  }, [currentIndex, isPaused]);
 
   const nextTestimonial = () => {
     setCurrentIndex((prev) => (prev === testimonials.length - 1 ? 0 : prev + 1));
@@ -43,8 +54,12 @@ const AboutTestimonials = () => {
           <h2 className="section-title">Testimonials</h2>
         </div>
         
-        <div className="testimonial-carousel">
-          <div className="testimonial-content">
+        <div 
+          className="testimonial-carousel"
+          onMouseEnter={() => setIsPaused(true)}
+          onMouseLeave={() => setIsPaused(false)}
+        >
+          <div key={currentIndex} className="testimonial-content fade-slide">
             <img 
               src={testimonials[currentIndex].image} 
               alt={testimonials[currentIndex].name} 

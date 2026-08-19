@@ -6,7 +6,7 @@ const testimonialsData = [
     id: 1,
     name: 'Michael Chang',
     company: 'Global Retail Solutions',
-    text: '"Logistix has helped us simplify our international shipments and improve delivery visibility across multiple regions. A truly professional logistics partner."',
+    text: '"Sampoorti has helped us simplify our international shipments and improve delivery visibility across multiple regions. A truly professional logistics partner."',
     image: 'https://images.unsplash.com/photo-1560250097-0b93528c311a?q=80&w=300&auto=format&fit=crop',
   },
   {
