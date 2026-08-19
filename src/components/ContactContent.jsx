@@ -1,4 +1,6 @@
 import React, { useState } from 'react';
+import { Link } from 'react-router-dom';
+import { MapPin, Phone, Mail } from 'lucide-react';
 
 const ContactContent = () => {
   const [formData, setFormData] = useState({
@@ -153,33 +155,52 @@ const ContactContent = () => {
           {/* Right Side: Contact Information & More Info */}
           <div className="contact-info-wrapper">
             
-            <div className="contact-card">
+            <div className="contact-card info-card-container">
               <div className="info-section">
-                <h3 className="info-heading">Address</h3>
-                <p className="info-text">
-                  203 Fake St. Mountain View,<br />
-                  San Francisco,<br />
-                  California, USA
-                </p>
+                <div className="info-icon-wrapper">
+                  <MapPin size={20} className="info-icon" />
+                </div>
+                <div className="info-content">
+                  <h3 className="info-heading">Headquarters</h3>
+                  <p className="info-text">
+                    Global Logistics Hub,<br />
+                    100 Port Avenue,<br />
+                    New York, NY 10004
+                  </p>
+                </div>
               </div>
               
               <div className="info-section">
-                <h4 className="info-subheading">Phone</h4>
-                <a href="tel:+12323235324" className="info-highlight">+1 232 3235 324</a>
+                <div className="info-icon-wrapper">
+                  <Phone size={20} className="info-icon" />
+                </div>
+                <div className="info-content">
+                  <h4 className="info-subheading">Phone</h4>
+                  <a href="tel:+18005550199" className="info-highlight">+1 (800) 555-0199</a>
+                </div>
               </div>
               
               <div className="info-section">
-                <h4 className="info-subheading">Email Address</h4>
-                <a href="mailto:youremail@domain.com" className="info-highlight">youremail@domain.com</a>
+                <div className="info-icon-wrapper">
+                  <Mail size={20} className="info-icon" />
+                </div>
+                <div className="info-content">
+                  <h4 className="info-subheading">Email Address</h4>
+                  <a href="mailto:operations@sampoortifreight.com" className="info-highlight">operations@sampoortifreight.com</a>
+                </div>
               </div>
             </div>
             
-            <div className="contact-card">
-              <h3 className="info-heading">More Info</h3>
+            <div className="contact-card more-info-card">
+              <h3 className="info-heading">Quick Links</h3>
               <p className="more-info-text">
-                Our logistics team is ready to help with your shipping, transportation, warehousing and international supply chain requirements. Contact us for more information about our services and solutions.
+                Need immediate assistance? Access our primary services below or track your ongoing shipments in real-time.
               </p>
-              <button className="learn-more-btn">LEARN MORE</button>
+              <div className="quick-links-group">
+                <Link to="/track" className="quick-link-btn">Track Shipment</Link>
+                <Link to="/services/ocean-freight" className="quick-link-btn">View Services</Link>
+                <Link to="/about" className="quick-link-btn">About Us</Link>
+              </div>
             </div>
             
           </div>

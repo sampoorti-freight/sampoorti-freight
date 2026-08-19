@@ -1,18 +1,14 @@
 import React, { useState, useEffect, useRef } from 'react';
 import { Link, useLocation } from 'react-router-dom';
-import { Menu, X, ChevronDown, ChevronUp, Plane, Ship, Truck, Factory, Package } from 'lucide-react';
+import { Menu, X, ChevronDown, ChevronUp, Plane, Ship, Truck, Factory, Package, ShoppingCart, Car, Activity, Coffee, Monitor, Zap } from 'lucide-react';
 import '../styles/Navbar.css';
 
 const Navbar = () => {
   const [isScrolled, setIsScrolled] = useState(false);
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
-  const [servicesDropdownOpen, setServicesDropdownOpen] = useState(false);
-  
-  // New Industries Dropdown State
-  const [industriesDropdownOpen, setIndustriesDropdownOpen] = useState(false);
+  const [activeDropdown, setActiveDropdown] = useState(null);
   
   const [mobileServicesOpen, setMobileServicesOpen] = useState(false);
-  const [mobileIndustriesOpen, setMobileIndustriesOpen] = useState(false);
   
   const location = useLocation();
   const dropdownRef = useRef(null);
@@ -43,7 +39,7 @@ const Navbar = () => {
   useEffect(() => {
     const handleEsc = (event) => {
       if (event.key === 'Escape') {
-        setIndustriesDropdownOpen(false);
+        setActiveDropdown(null);
       }
     };
     document.addEventListener('keydown', handleEsc);
@@ -52,26 +48,31 @@ const Navbar = () => {
     };
   }, []);
 
-  // Close mobile menu on route change
+  // Close mobile menu and desktop dropdowns on route change
   useEffect(() => {
     setMobileMenuOpen(false);
-    setIndustriesDropdownOpen(false);
+    setActiveDropdown(null);
   }, [location.pathname]);
 
-  const toggleIndustries = (e) => {
-    e.stopPropagation();
-    setIndustriesDropdownOpen(!industriesDropdownOpen);
+  const handleDropdownEnter = (menuName) => {
+    setActiveDropdown(menuName);
   };
 
-  const industriesLinks = [
-    { name: 'Air Freight', path: '/services/air-freight', icon: Plane },
+  const handleDropdownLeave = () => {
+    setActiveDropdown(null);
+  };
+
+  const servicesLinks = [
     { name: 'Ocean Freight', path: '/services/ocean-freight', icon: Ship },
+    { name: 'Air Freight', path: '/services/air-freight', icon: Plane },
     { name: 'Ground Shipping', path: '/services/ground-shipping', icon: Truck },
-    { name: 'Warehousing', path: '/services/warehousing', icon: Factory },
-    { name: 'Storage', path: '/services/storage', icon: Package },
+    { name: 'Warehousing', path: '/services/warehousing', icon: Factory }
   ];
 
-  const isIndustryActive = industriesLinks.some(link => location.pathname === link.path);
+
+
+  const isIndustryActive = location.pathname.includes('/industries');
+  const isServiceActive = location.pathname.includes('/services');
 
   return (
     <nav className={`navbar ${isScrolled ? 'scrolled' : ''}`}>
@@ -85,59 +86,36 @@ const Navbar = () => {
           <Link to="/about" className={location.pathname === '/about' ? 'active-link' : ''}>About</Link>
           
           <div 
-            className="navbar-dropdown-container"
-            onMouseEnter={() => setServicesDropdownOpen(true)}
-            onMouseLeave={() => setServicesDropdownOpen(false)}
+            className="premium-dropdown-container"
+            onMouseEnter={() => handleDropdownEnter('services')}
+            onMouseLeave={handleDropdownLeave}
           >
             <div 
-              className={`navbar-dropdown-trigger ${location.pathname.includes('/services') && !isIndustryActive ? 'active-link' : ''}`}
+              className={`premium-dropdown-trigger ${isServiceActive ? 'active-link' : ''}`}
             >
-              Services <ChevronDown size={16} />
+              SERVICES <ChevronDown size={16} className={`dropdown-arrow ${activeDropdown === 'services' ? 'open' : ''}`} />
             </div>
             
-            <div className={`navbar-dropdown-menu ${servicesDropdownOpen ? 'show' : ''}`}>
-              <Link to="/services/air-freight" className={location.pathname === '/services/air-freight' ? 'active-dropdown-item' : ''}>Air Freight</Link>
-              <Link to="/services/ocean-freight" className={location.pathname === '/services/ocean-freight' ? 'active-dropdown-item' : ''}>Ocean Freight</Link>
-              <Link to="/services/ground-shipping" className={location.pathname === '/services/ground-shipping' ? 'active-dropdown-item' : ''}>Ground Shipping</Link>
-              <Link to="/services/warehousing" className={location.pathname === '/services/warehousing' ? 'active-dropdown-item' : ''}>Warehousing</Link>
-              <Link to="/services/storage" className={location.pathname === '/services/storage' ? 'active-dropdown-item' : ''}>Storage</Link>
-            </div>
-          </div>
-
-          {/* Premium Industries Dropdown */}
-          <div className="premium-dropdown-container" ref={dropdownRef}>
-            <button 
-              className={`premium-dropdown-trigger ${isIndustryActive || location.pathname === '/industries' ? 'active-link' : ''}`}
-              onClick={toggleIndustries}
-              aria-expanded={industriesDropdownOpen}
-            >
-              INDUSTRIES 
-              {industriesDropdownOpen ? (
-                <ChevronUp size={16} className="dropdown-arrow open" />
-              ) : (
-                <ChevronDown size={16} className="dropdown-arrow" />
-              )}
-            </button>
-            
-            <div className={`premium-dropdown-menu ${industriesDropdownOpen ? 'show' : ''}`}>
-              {industriesLinks.map((link, idx) => {
+            <div className={`premium-dropdown-menu services-menu ${activeDropdown === 'services' ? 'show' : ''}`}>
+              {servicesLinks.map((link, idx) => {
                 const Icon = link.icon;
                 const isActive = location.pathname === link.path;
                 return (
                   <Link 
-                    key={idx} 
+                    key={idx}
                     to={link.path} 
                     className={`premium-dropdown-item ${isActive ? 'active' : ''}`}
-                    onClick={() => setIndustriesDropdownOpen(false)}
+                    onClick={() => setActiveDropdown(null)}
                   >
-                    <Icon className="dropdown-item-icon" size={20} />
+                    <Icon className="dropdown-item-icon" size={18} />
                     <span>{link.name}</span>
-                    {isActive && <div className="active-indicator"></div>}
                   </Link>
                 );
               })}
             </div>
           </div>
+
+          <Link to="/industries" className={location.pathname === '/industries' ? 'active-link' : ''}>Industries</Link>
 
           <Link to="/technology" className={location.pathname === '/technology' ? 'active-link' : ''}>Technology</Link>
           <Link to="/track" className={location.pathname === '/track' ? 'active-link' : ''}>Track Shipment</Link>
@@ -171,39 +149,20 @@ const Navbar = () => {
               Services <ChevronDown size={20} className={mobileServicesOpen ? 'rotate' : ''} />
             </div>
             <div className={`mobile-dropdown-menu ${mobileServicesOpen ? 'show' : ''}`}>
-              <Link to="/services/air-freight" onClick={() => setMobileMenuOpen(false)} className={location.pathname === '/services/air-freight' ? 'active-dropdown-item' : ''}>Air Freight</Link>
-              <Link to="/services/ocean-freight" onClick={() => setMobileMenuOpen(false)} className={location.pathname === '/services/ocean-freight' ? 'active-dropdown-item' : ''}>Ocean Freight</Link>
-              <Link to="/services/ground-shipping" onClick={() => setMobileMenuOpen(false)} className={location.pathname === '/services/ground-shipping' ? 'active-dropdown-item' : ''}>Ground Shipping</Link>
-              <Link to="/services/warehousing" onClick={() => setMobileMenuOpen(false)} className={location.pathname === '/services/warehousing' ? 'active-dropdown-item' : ''}>Warehousing</Link>
-              <Link to="/services/storage" onClick={() => setMobileMenuOpen(false)} className={location.pathname === '/services/storage' ? 'active-dropdown-item' : ''}>Storage</Link>
+              {servicesLinks.map((link, idx) => (
+                <Link 
+                  key={idx}
+                  to={link.path} 
+                  onClick={() => setMobileMenuOpen(false)} 
+                  className={location.pathname === link.path ? 'active-dropdown-item' : ''}
+                >
+                  {link.name}
+                </Link>
+              ))}
             </div>
           </div>
 
-          <div className="mobile-dropdown-container">
-            <div 
-              className={`mobile-dropdown-trigger ${isIndustryActive || location.pathname === '/industries' ? 'active-link' : ''}`}
-              onClick={() => setMobileIndustriesOpen(!mobileIndustriesOpen)}
-            >
-              Industries <ChevronDown size={20} className={mobileIndustriesOpen ? 'rotate' : ''} />
-            </div>
-            <div className={`mobile-dropdown-menu ${mobileIndustriesOpen ? 'show' : ''}`}>
-              {industriesLinks.map((link, idx) => {
-                const Icon = link.icon;
-                const isActive = location.pathname === link.path;
-                return (
-                  <Link 
-                    key={idx} 
-                    to={link.path} 
-                    onClick={() => setMobileMenuOpen(false)} 
-                    className={`mobile-premium-item ${isActive ? 'active-dropdown-item' : ''}`}
-                  >
-                    <Icon size={18} />
-                    <span>{link.name}</span>
-                  </Link>
-                );
-              })}
-            </div>
-          </div>
+          <Link to="/industries" onClick={() => setMobileMenuOpen(false)} className={location.pathname === '/industries' ? 'active-link' : ''}>Industries</Link>
 
           <Link to="/technology" onClick={() => setMobileMenuOpen(false)} className={location.pathname === '/technology' ? 'active-link' : ''}>Technology</Link>
           <Link to="/track" onClick={() => setMobileMenuOpen(false)} className={location.pathname === '/track' ? 'active-link' : ''}>Track Shipment</Link>

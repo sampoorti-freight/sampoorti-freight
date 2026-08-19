@@ -1,4 +1,5 @@
 import React, { useState, useEffect } from 'react';
+import { Link } from 'react-router-dom';
 import { CheckCircle2 } from 'lucide-react';
 import '../styles/Footer.css';
 
@@ -83,25 +84,25 @@ const Footer = () => {
           <div className="footer-links">
             <div className="link-group">
               <h4 className="link-title">COMPANY</h4>
-              <a href="#">About</a>
+              <Link to="/about">About</Link>
               <a href="#">Leadership</a>
               <a href="#">Careers</a>
               <a href="#">Sustainability</a>
             </div>
             <div className="link-group">
               <h4 className="link-title">SERVICES</h4>
-              <a href="#">Air Freight</a>
-              <a href="#">Ocean Freight</a>
-              <a href="#">Road Transport</a>
-              <a href="#">Warehousing</a>
+              <Link to="/services/air-freight">Air Freight</Link>
+              <Link to="/services/ocean-freight">Ocean Freight</Link>
+              <Link to="/services/ground-shipping">Road Transport</Link>
+              <Link to="/services/warehousing">Warehousing</Link>
               <a href="#">Customs</a>
             </div>
             <div className="link-group">
               <h4 className="link-title">RESOURCES</h4>
-              <a href="#">Track Shipment</a>
-              <a href="#">Insights</a>
+              <Link to="/track">Track Shipment</Link>
+              <Link to="/insights">Insights</Link>
               <a href="#">FAQ</a>
-              <a href="#">Contact</a>
+              <Link to="/contact">Contact</Link>
             </div>
           </div>
         </div>

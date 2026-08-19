@@ -1,4 +1,5 @@
 import React from 'react';
+import { Link } from 'react-router-dom';
 import { ArrowRight } from 'lucide-react';
 import '../styles/Hero.css';
 
@@ -22,12 +23,12 @@ const Hero = () => {
           </p>
           
           <div className="hero-actions">
-            <button className="btn btn-primary hero-btn">
+            <Link to="/quote" className="btn btn-primary hero-btn">
               GET A QUOTE <ArrowRight size={18} />
-            </button>
-            <button className="btn btn-secondary hero-btn">
+            </Link>
+            <Link to="/track" className="btn btn-secondary hero-btn">
               TRACK SHIPMENT
-            </button>
+            </Link>
           </div>
         </div>
 

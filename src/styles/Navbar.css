@@ -165,88 +165,7 @@
   margin-top: var(--space-lg);
 }
 
-/* Desktop Dropdown Styles */
-.navbar-dropdown-container {
-  position: relative;
-  display: flex;
-  align-items: center;
-}
-
-.navbar-dropdown-trigger {
-  display: flex;
-  align-items: center;
-  gap: 4px;
-  cursor: pointer;
-  font-size: 0.875rem;
-  font-weight: 500;
-  letter-spacing: 0.02em;
-  color: var(--color-text);
-  opacity: 0.8;
-  transition: opacity var(--transition-fast);
-}
-
-.navbar-dropdown-trigger:hover,
-.navbar-dropdown-trigger.active-link {
-  opacity: 1;
-  color: var(--color-accent);
-}
-
-.navbar-dropdown-menu {
-  position: absolute;
-  top: 100%;
-  left: 50%;
-  transform: translateX(-50%) translateY(10px);
-  width: 200px;
-  background-color: #ffffff;
-  border-top: 2px solid var(--color-accent);
-  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
-  border-radius: 0 0 4px 4px;
-  display: flex;
-  flex-direction: column;
-  opacity: 0;
-  visibility: hidden;
-  transition: all var(--transition-fast);
-  padding: 0.5rem 0;
-  margin-top: 1.5rem; /* Space to drop it below the navbar links appropriately */
-}
-
-/* Connect the hover gap */
-.navbar-dropdown-container::after {
-  content: '';
-  position: absolute;
-  top: 100%;
-  left: 0;
-  width: 100%;
-  height: 1.5rem;
-}
-
-.navbar-dropdown-menu.show {
-  opacity: 1;
-  visibility: visible;
-  transform: translateX(-50%) translateY(0);
-}
-
-.navbar-links .navbar-dropdown-menu a {
-  color: #333333;
-  padding: 0.75rem 1.25rem;
-  font-size: 0.875rem;
-  font-weight: 500;
-  text-align: left;
-  opacity: 1;
-  transition: all var(--transition-fast);
-  display: block;
-}
-
-.navbar-links .navbar-dropdown-menu a::after {
-  display: none;
-}
-
-.navbar-links .navbar-dropdown-menu a:hover,
-.navbar-links .navbar-dropdown-menu a.active-dropdown-item {
-  background-color: #f5f5f5;
-  color: var(--color-accent);
-  opacity: 1;
-}
+/* Clean up old dropdown styles */
 
 /* Mobile Dropdown Styles */
 .mobile-dropdown-container {
@@ -341,24 +260,40 @@
   transform: rotate(180deg);
 }
 
+/* Base Premium Dropdown Menu */
 .premium-dropdown-menu {
   position: absolute;
   top: 100%;
   left: 50%;
-  transform: translateX(-50%) translateY(-8px);
-  width: 260px;
-  background-color: #ffffff;
-  border-radius: 10px;
-  border: 1px solid rgba(0, 0, 0, 0.05);
-  box-shadow: 0 15px 40px rgba(0, 0, 0, 0.12);
-  display: flex;
-  flex-direction: column;
-  padding: 8px;
+  transform: translateX(-50%) translateY(10px);
+  background-color: rgba(7, 26, 43, 0.98); /* Dark navy */
+  border-radius: 14px;
+  border: 1px solid rgba(255, 255, 255, 0.1); /* Subtle lighter border */
+  box-shadow: 0 20px 40px rgba(0, 0, 0, 0.5), 0 1px 3px rgba(0,0,0,0.2); /* Soft shadow */
+  padding: 12px;
   opacity: 0;
   visibility: hidden;
-  transition: all 250ms ease-out;
+  transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
   margin-top: 1.5rem;
   z-index: 1010;
+  backdrop-filter: blur(10px);
+}
+
+/* Expand hover area to prevent gap closing */
+.premium-dropdown-container::after {
+  content: '';
+  position: absolute;
+  top: 100%;
+  left: 0;
+  width: 100%;
+  height: 2rem;
+}
+
+/* 1 Column for Services */
+.premium-dropdown-menu.services-menu {
+  width: 280px;
+  display: flex;
+  flex-direction: column;
 }
 
 .premium-dropdown-menu.show {
@@ -371,27 +306,27 @@
   display: flex;
   align-items: center;
   gap: 12px;
-  padding: 14px 16px;
+  padding: 12px 16px;
   border-radius: 8px;
   background-color: transparent;
-  color: #1a202c;
+  color: rgba(255, 255, 255, 0.9); /* White/light gray text */
   font-size: 0.95rem;
   font-weight: 600;
   text-decoration: none;
+  transition: all 0.2s ease;
   position: relative;
   overflow: hidden;
-  transition: all 250ms ease;
 }
 
 .dropdown-item-icon {
-  color: #64748b;
+  color: rgba(255, 255, 255, 0.7);
   flex-shrink: 0;
-  transition: color 250ms ease;
+  transition: color 0.2s ease;
 }
 
 .premium-dropdown-item:hover,
 .premium-dropdown-item:focus {
-  background-color: #fff5f0;
+  background-color: rgba(255, 255, 255, 0.08); /* Slightly lighter navy overlay */
   color: var(--color-accent);
   outline: none;
 }
@@ -402,7 +337,7 @@
 }
 
 .premium-dropdown-item.active {
-  background-color: #fff5f0;
+  background-color: rgba(255, 255, 255, 0.05); /* Subtle active background */
   color: var(--color-accent);
 }
 

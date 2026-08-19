@@ -1,4 +1,5 @@
 import React from 'react';
+import { Link } from 'react-router-dom';
 import '../styles/CTA.css';
 
 const CTA = () => {
@@ -11,8 +12,8 @@ const CTA = () => {
           Tell us what you need to move. We'll help you find the right logistics solution.
         </p>
         <div className="cta-actions">
-          <button className="btn btn-primary cta-btn">GET A QUOTE</button>
-          <button className="btn btn-secondary cta-btn">TALK TO AN EXPERT</button>
+          <Link to="/quote" className="btn btn-primary cta-btn">GET A QUOTE</Link>
+          <Link to="/contact" className="btn btn-secondary cta-btn">TALK TO AN EXPERT</Link>
         </div>
       </div>
     </section>

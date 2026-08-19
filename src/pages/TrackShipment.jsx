@@ -85,7 +85,7 @@ const TrackShipment = () => {
                   id="tracking-number"
                   type="text" 
                   className="track-input"
-                  placeholder="e.g. LOG123456789"
+                  placeholder="e.g. LX-20481"
                   value={trackingNumber}
                   onChange={(e) => setTrackingNumber(e.target.value)}
                 />
@@ -97,7 +97,7 @@ const TrackShipment = () => {
               </div>
             </form>
             <p className="track-helper-text">
-              Enter the tracking number provided with your shipment confirmation.
+              Enter the tracking number provided with your shipment confirmation (e.g., LX-20481).
             </p>
           </div>
         </div>
